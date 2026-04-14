@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نموذج النظام الميداني</title>
+<style>
+body{font-family:Arial;margin:0;background:#f5f5f5}
+.header{background:#222;color:#fff;padding:10px}
+.tabs{display:flex;background:#ddd}
+.tab{flex:1;padding:10px;text-align:center;cursor:pointer}
+.tab.active{background:#fff;font-weight:bold}
+.page{display:none;padding:15px}
+.page.active{display:block}
+.card{background:#fff;padding:10px;margin-bottom:10px;border-radius:8px}
+input,button{padding:8px;margin:5px 0;width:100%}
+</style>
+</head>
+<body>
+
+<div class="header">
+  جلسة تحميل: S-001
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="showPage('load')">التحميل</div>
+  <div class="tab" onclick="showPage('inventory')">الجرد</div>
+  <div class="tab" onclick="showPage('evaluation')">التقييم</div>
+</div>
+
+<!-- صفحة التحميل -->
+<div id="load" class="page active">
+  <div class="card">
+    <h3>إضافة صنف</h3>
+    <input placeholder="اسم الصنف">
+    <input type="number" placeholder="الكمية">
+    <button>إضافة</button>
+  </div>
+  <div class="card">
+    <h3>الأصناف المحملة</h3>
+    <p>125 فيتا - 50</p>
+    <p>198 لحمة - 30</p>
+  </div>
+</div>
+
+<!-- صفحة الجرد -->
+<div id="inventory" class="page">
+  <div class="card">
+    <h3>إدخال الجرد</h3>
+    <input placeholder="اسم الصنف">
+    <input type="number" placeholder="الكمية المتبقية">
+    <button>حفظ</button>
+  </div>
+  <div class="card">
+    <h3>الأصناف المجردة</h3>
+    <p>125 فيتا - 5</p>
+    <p>198 لحمة - 2</p>
+  </div>
+</div>
+
+<!-- صفحة التقييم -->
+<div id="evaluation" class="page">
+  <div class="card">
+    <h3>إدخال التسليم</h3>
+    <input placeholder="اسم الصنف">
+    <input type="number" placeholder="الكمية المسلمة">
+    <button>حفظ</button>
+  </div>
+  <div class="card">
+    <h3>حالات الأصناف</h3>
+    <p>125 فيتا - مكتمل</p>
+    <p>198 لحمة - نقص</p>
+  </div>
+</div>
+
+<script>
+function showPage(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(page).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+
+</body>
+</html>
